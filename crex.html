@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crex Clone</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: white;
+    color: white;
+   background-image: url(cricket2.png);
+}
+
+/* Navbar */
+.navbar {
+    background: #020617;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #22c55e;
+}
+
+.nav-links a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: white;
+}
+
+/* Live Match Section */
+.container {
+    padding: 20px;
+}
+
+.match-card {
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.match-card:hover {
+    background: #334155;
+}
+
+.teams {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+}
+
+.score {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #22c55e;
+}
+
+/* Buttons */
+.tabs {
+    margin-bottom: 20px;
+}
+
+.tabs button {
+    padding: 10px 15px;
+    border: none;
+    background: #1e293b;
+    color: white;
+    margin-right: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.tabs button:hover {
+    background: #22c55e;
+}
+
+.points table{
+    padding: 20px 25px;
+    background: white;
+    cursor:pointer
+
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 10px;
+    background: #020617;
+}
+
+.scorecard {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: #0f172a;
+    border-radius: 8px;
+}
+
+.scorecard table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+}
+
+.scorecard th,
+.scorecard td {
+    border: 1px solid #475569;
+    padding: 5px;
+    text-align: center;
+}
+
+
+
+</style>
+
+</head>
+<body>
+
+    
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">CREX Clone</div>
+    <div class="nav-links">
+        <a href="#">Live</a>
+        <a href="#">Matches</a>
+        <a href="#">News</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button onclick="showTab('live')">Live</button>
+        <button onclick="showTab('upcoming')">Upcoming</button>
+        <button onclick="showTab('finished')">Finished</button>
+        <button onclick="showTab('Points Table')">Points Table for IPL</button>
+    </div>
+
+    <!-- Matches -->
+     <h1 style="text-align: center;">International</h1>
+
+     <h1>ODI</h1>
+    <div id="matches">
+
+        
+
+            <div class="match-card" data-type="live"
+onclick="toggleScorecard('indiaAus')">
+
+    <div class="teams">
+        <span>India v Australia</span>
+    </div>
+
+    <div class="score">
+        IND 120/3 (15 ov)
+    </div>
+
+    <div class="scorecard" id="indiaAus">
+
+        <h3>Batting</h3>
+
+        <table>
+            <tr>
+                <th>Batsman</th>
+                <th>Runs</th>
+                <th>Balls</th>
+            </tr>
+
+            <tr>
+                <td>Rohit Sharma</td>
+                <td>55</td>
+                <td>34</td>
+            </tr>
+
+            <tr>
+                <td>Virat Kohli</td>
+                <td>42</td>
+                <td>29</td>
+            </tr>
+        </table>
+
+        <h3>Bowling</h3>
+
+        <table>
+            <tr>
+                <th>Bowler</th>
+                <th>Overs</th>
+                <th>Wickets</th>
+            </tr>
+
+            <tr>
+                <td>Starc</td>
+                <td>4</td>
+                <td>2</td>
+            </tr>
+
+            <tr>
+                <td>Cummins</td>
+                <td>3</td>
+                <td>1</td>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+
+              
+
+              
+        </div>
+
+        <div class="match-card" data-type="upcoming">
+            <div class="teams">
+                <span>England v Pakistan</span>
+            </div>
+            <div class="score">Starts at 12:30 PM</div>
+        </div>
+
+        
+
+        <div class="match-card" data-type="upcoming">
+            <div class="teams">
+                <span>Sri-Lanka v Afghanisthanm</span>
+            </div>
+            <div class="score">Starts tommorrow at 12.30 PM</div>
+        </div>
+
+        <div class="match-card" data-type="finished">
+            
+            <div class="score">SA won by 5 wickets</div>
+
+             <div class="match-card" data-type="live"
+onclick="toggleScorecard('southafrica nz')">
+
+    <div class="teams">
+        <span>south africa v NZ</span>
+    </div>
+
+    <div class="score">
+        SA=355/6
+    </div>
+
+    <div class="scorecard" id="southafrica nz">
+
+        <h3>Batting</h3>
+
+        <table>
+            <tr>
+                <th>Batsman</th>
+                <th>Runs</th>
+                <th>Balls</th>
+            </tr>
+
+            <tr>
+                <td>Markram</td>
+                <td>108</td>
+                <td>110</td>
+            </tr>
+
+            <tr>
+                <td>reeza Henriques</td>
+                <td>72</td>
+                <td>85</td>
+            </tr>
+        </table>
+
+        <h3>Bowling</h3>
+
+        <table>
+            <tr>
+                <th>Bowler</th>
+                <th>Overs</th>
+                <th>Wickets</th>
+            </tr>
+
+            <tr>
+                <td>southee</td>
+                <td>4</td>
+                <td>2</td>
+            </tr>
+
+            <tr>
+                <td>Santner</td>
+                <td>3</td>
+                <td>1</td>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+        </div>
+
+        <h1>T20I</h1>
+
+        <div class="match-card" data-type="finished">
+            
+            <div class="score">Irelad won by 53 runs</div>
+
+             <div class="match-card" data-type="live"
+onclick="toggleScorecard('irescot')">
+
+    <div class="teams">
+        <span>Ireland v Scotland</span>
+    </div>
+
+    <div class="score">
+        scotland=126
+    </div>
+
+    <div class="scorecard" id="irescot">
+
+        <h3>Batting</h3>
+
+        <table>
+            <tr>
+                <th>Batsman</th>
+                <th>Runs</th>
+                <th>Balls</th>
+            </tr>
+
+            <tr>
+                <td>tharanga</td>
+                <td>16</td>
+                <td>16</td>
+            </tr>
+
+            <tr>
+                <td>lin cutting</td>
+                <td>24</td>
+                <td>21</td>
+            </tr>
+        </table>
+
+        <h3>Bowling</h3>
+
+        <table>
+            <tr>
+                <th>Bowler</th>
+                <th>Overs</th>
+                <th>Wickets</th>
+            </tr>
+
+            <tr>
+                <td>sean abott</td>
+                <td>4</td>
+                <td>2</td>
+            </tr>
+
+            <tr>
+                <td>morco</td>
+                <td>3</td>
+                <td>1</td>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+        </div>
+
+        <div class="match-card" data-type="upcoming">
+            <div class="teams">
+                <span>USA v Canada</span>
+            </div>
+            <div class="score">Starts at 7.30pm</div>
+        </div>
+
+        <div class="match-card" data-type="upcoming">
+            <div class="teams">
+                <span>Oman v West indies</span>
+            </div>
+            <div class="score">starts 5 may at 7.30 pm</div>
+        </div>
+
+        <div class="match-card" data-type="live">
+            <div class="teams">
+                <span>Bangladesh v Namibia</span>
+            </div>
+            <div class="score">Bangladesh  160-4(17)</div>
+        </div>
+
+        <p style="font-weight: bold; font-size: larger;">NO Test matches upcoming and now</p>
+
+        <h1 style="text-align: center;">IPL</h1>
+
+        <div class="match-card" data-type="finished">
+            <div class="teams">
+                <h1>Match 44</h1>
+                <span style="text-align: left;">MI v CSK</span>
+            </div>
+            <div class="score">MI Won by 9 wickets</div>
+<div class="match-card" data-type="live"
+onclick="toggleScorecard('micsk')">
+
+    <div class="teams">
+        <span>mivcsk</span>
+    </div>
+
+    
+
+    <div class="scorecard" id="micsk">
+
+        <h3>Batting</h3>
+
+        <table>
+            <tr>
+                <th>Batsman</th>
+                <th>Runs</th>
+                <th>Balls</th>
+            </tr>
+
+            <tr>
+                <td>Rohit Sharma</td>
+                <td>55</td>
+                <td>34</td>
+            </tr>
+
+            <tr>
+                <td>surya</td>
+                <td>42</td>
+                <td>29</td>
+            </tr>
+        </table>
+
+        <h3>Bowling</h3>
+
+        <table>
+            <tr>
+                <th>Bowler</th>
+                <th>Overs</th>
+                <th>Wickets</th>
+            </tr>
+
+            <tr>
+                <td>kamboj</td>
+                <td>4</td>
+                <td>1</td>
+            </tr>
+
+            <tr>
+                <td>noor</td>
+                <td>3</td>
+                <td>0</td>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+        </div>
+        
+        <div class="match-card" data-type="finished">
+            <div class="teams">
+                <h1>Match 45</h1>
+                <span>GT v LSG</span>
+            </div>
+            <div class="score">GT won by 67 runs</div>
+
+            <div class="match-card" data-type="live"
+onclick="toggleScorecard('gtlsg')">
+
+            
+    <div class="scorecard" id="gtlsg">
+
+        <h3>Batting</h3>
+
+        <table>
+            <tr>
+                <th>Batsman</th>
+                <th>Runs</th>
+                <th>Balls</th>
+            </tr>
+
+            <tr>
+                <td>Rishabh pant/td>
+                <td>34</td>
+                <td>25</td>
+            </tr>
+
+            <tr>
+                <td>Badoni</td>
+                <td>29</td>
+                <td>20</td>
+            </tr>
+        </table>
+
+        <h3>Bowling</h3>
+
+        <table>
+            <tr>
+                <th>Bowler</th>
+                <th>Overs</th>
+                <th>Wickets</th>
+            </tr>
+
+            <tr>
+                <td>siraj</td>
+                <td>4</td>
+                <td>3</td>
+            </tr>
+
+            <tr>
+                <td>holder</td>
+                <td>3</td>
+                <td>2</td>
+            </tr>
+        </table>
+
+    </div>
+        </div>
+
+
+        <div class="match-card" data-type="live">
+            <div class="teams">
+                <h1>Match 46</h1>
+                <span>PBKS v CSK</span>
+            </div>
+            <div class="score">PBKS 202-3(18)</div>
+        </div>
+
+        <div class="match-card" data-type="upcoming">
+            <div class="teams">
+                <h1>Match 47</h1>
+                <span>MI v SRH</span>
+            </div>
+            <div class="score">Starts  today at 7.30 pm</div>
+
+             
+
+</div>
+        </div>
+
+        <div class="match-card" data-type="upcoming">
+            <div class="teams">
+                <h1>Match 48</h1>
+                <span>RR v DC</span>
+            </div>
+            <div class="score">Starts 4-may at 3.30 pm</div>
+        </div>
+
+        <div class="match-card" data-type="upcoming">
+            <div class="teams">
+                <h1>Match 49</h1>
+                <span>RCB v KKR</span>
+            </div>
+            <div class="score">Starts 4 may at 7.30 pm</div>
+        </div>
+
+      
+        
+    </div>
+
+   
+</div><div id="points" class="content">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>P</th>
+                    <th>W</th>
+                    <th>L</th>
+                    <th>NR</th>
+                    <th>NRR</th>
+                    <th>Pts</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PBKS</td><td>8</td><td>6</td><td>1</td><td>1</td>
+                    <td class="pos">+1.043</td><td class="pts">13</td>
+                </tr>
+                <tr>
+                    <td>RCB</td><td>9</td><td>6</td><td>3</td><td>0</td>
+                    <td class="pos">+1.420</td><td class="pts">12</td>
+                </tr>
+                <tr>
+                    <td>SRH</td><td>9</td><td>6</td><td>3</td><td>0</td>
+                    <td class="pos">+0.832</td><td class="pts">12</td>
+                </tr>
+                <tr>
+                    <td>RR</td><td>10</td><td>6</td><td>4</td><td>0</td>
+                    <td class="pos">+0.510</td><td class="pts">12</td>
+                </tr>
+                <tr>
+                    <td>GT</td><td>9</td><td>5</td><td>4</td><td>0</td>
+                    <td class="neg">-0.192</td><td class="pts">10</td>
+                </tr>
+                <tr>
+                    <td>CSK</td><td>9</td><td>4</td><td>5</td><td>0</td>
+                    <td class="pos">+0.005</td><td class="pts">8</td>
+                </tr>
+                <tr>
+                    <td>DC</td><td>9</td><td>4</td><td>5</td><td>0</td>
+                    <td class="neg">-0.895</td><td class="pts">8</td>
+                </tr>
+                <tr>
+                    <td>KKR</td><td>8</td><td>2</td><td>5</td><td>1</td>
+                    <td class="neg">-0.751</td><td class="pts">5</td>
+                </tr>
+                <tr>
+                    <td>MI</td><td>9</td><td>2</td><td>7</td><td>0</td>
+                    <td class="neg">-0.803</td><td class="pts">4</td>
+                </tr>
+                <tr>
+                    <td>LSG</td><td>8</td><td>2</td><td>6</td><td>0</td>
+                    <td class="neg">-1.106</td><td class="pts">4</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function openTab(tabId) {
+    // hide all content
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+
+    // remove active from tabs
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+    // show selected
+    document.getElementById(tabId).classList.add('active');
+
+    // highlight tab
+    event.target.classList.add('active');
+}
+</script>
+
+
+
+
+
+
+<!-- Footer -->
+<div class="footer">
+    © 2026 Crex Clone UI
+</div>
+
+
+
+<script>
+function showTab(type) {
+    let cards = document.querySelectorAll(".match-card");
+    cards.forEach(card => {
+        if (card.dataset.type === type) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+</script>
+
+<script>
+function toggleScorecard(id) {
+    let scorecard = document.getElementById(id);
+
+    if (scorecard.style.display === "block") {
+        scorecard.style.display = "none";
+    } else {
+        scorecard.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
+
+       
